@@ -13,6 +13,7 @@ OrderSync is a Flutter order management app demonstrating offline-first data han
 - Automatic local-first state updates
 - Queue retry behavior
 - Loading, empty, and error states
+- Clean Material 3 dashboard-style UI
 
 ## Tech Stack
 
@@ -78,37 +79,37 @@ For a real backend, server-side versioning or revision IDs would be preferable b
 
 The mock API stores remote data in memory for the current app process. It resets when the app process restarts.
 
-Hive data and queued updates remain locally persisted. A production implementation would use a persistent backend.
+The app currently seeds five mock orders. Hive data and queued updates remain locally persisted. A production implementation would use a persistent backend.
 
 ## Project Structure
 
 ```text
 lib/
-├── core/
-│   ├── constants.dart
-│   └── services/
-│       ├── api_service.dart
-│       ├── connectivity_service.dart
-│       └── hive_service.dart
-├── features/
-│   ├── orders/
-│   │   ├── models/
-│   │   │   ├── order.dart
-│   │   │   └── queued_status_update.dart
-│   │   ├── providers/
-│   │   │   ├── order_notifier.dart
-│   │   │   ├── order_providers.dart
-│   │   │   └── order_state.dart
-│   │   ├── repository/
-│   │   │   └── order_repository.dart
-│   │   └── screens/
-│   │       ├── order_details_screen.dart
-│   │       ├── order_list_screen.dart
-│   │       └── update_status_screen.dart
-│   └── settings/
-│       └── screens/
-│           └── settings_screen.dart
-└── main.dart
+|-- core/
+|   |-- constants.dart
+|   `-- services/
+|       |-- api_service.dart
+|       |-- connectivity_service.dart
+|       `-- hive_service.dart
+|-- features/
+|   |-- orders/
+|   |   |-- models/
+|   |   |   |-- order.dart
+|   |   |   `-- queued_status_update.dart
+|   |   |-- providers/
+|   |   |   |-- order_notifier.dart
+|   |   |   |-- order_providers.dart
+|   |   |   `-- order_state.dart
+|   |   |-- repository/
+|   |   |   `-- order_repository.dart
+|   |   `-- screens/
+|   |       |-- order_details_screen.dart
+|   |       |-- order_list_screen.dart
+|   |       `-- update_status_screen.dart
+|   `-- settings/
+|       `-- screens/
+|           `-- settings_screen.dart
+`-- main.dart
 ```
 
 ## Tests
